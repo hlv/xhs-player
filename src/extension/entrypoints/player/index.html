@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 媒体与一切子资源都不带 Referer（B0 §④：https 无 Referer 可取） -->
+  <meta name="referrer" content="no-referrer">
+  <title>XHS Player</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="breaker" class="banner" hidden>
+    <strong>已熔断：</strong><span id="breakerText"></span>
+    <button id="breakerResume" disabled>冷却已满，确认恢复</button>
+  </div>
+  <div class="app">
+    <aside class="side">
+      <!-- 播放器：固定高度舞台，横竖屏都 contain 在框内；常驻可见（宽屏 sticky 左栏，窄屏 sticky 顶部） -->
+      <section class="card player">
+        <div id="stage" class="stage empty" title="点击播放 / 暂停">
+          <div id="backdrop" class="backdrop"></div>
+          <img id="stageCover" class="cover" alt="" hidden>
+          <video id="media" playsinline preload="auto"></video>
+          <div class="hint">未在播放</div>
+          <div id="stageWait" class="wait" hidden><div class="spin"></div><div id="stageWaitText"></div></div>
+        </div>
+        <div class="seek">
+          <span id="tCur">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="进度">
+          <span id="tDur">0:00</span>
+        </div>
+        <div class="now">
+          <div class="nowRow">
+            <div id="nowTitle" class="title">未在播放</div>
+            <a id="openNote" class="open" target="_blank" rel="noopener noreferrer" title="在新标签页打开小红书原帖（可点赞、收藏、看评论）" hidden>原帖 ↗</a>
+          </div>
+          <div id="nowSub" class="sub"></div>
+        </div>
+        <div class="controls">
+          <button id="prev" title="上一首">⏮</button>
+          <button id="play" title="播放 / 暂停">▶</button>
+          <button id="next" title="下一首">⏭</button>
+          <span class="grow"></span>
+          <label class="toggle" title="视频模式下用独立 AAC 音轨（≈ 194 kbps）代替视频内置音轨（≈ 56 kbps）"><input type="checkbox" id="hq" checked> 高音质</label>
+          <label class="toggle"><input type="checkbox" id="audioOnly"> 仅音频</label>
+          <span class="mode" title="单曲循环、随机在 B2">列表循环</span>
+        </div>
+        <div id="msg" class="msg" role="status"></div>
+      </section>
+      <section class="card lists">
+        <h2>播放列表</h2>
+        <div class="row"><input id="newName" placeholder="新列表名" maxlength="200"><button id="create">新建</button></div>
+        <ul id="playlists"></ul>
+        <div class="row io">
+          <button id="import" title="打开导出的列表文件（自己的或朋友分享的）">导入列表…</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </div>
+      </section>
+    </aside>
+    <section class="card items">
+      <div class="itemsHead">
+        <h2 id="listTitle">（选择一个列表）</h2>
+        <div class="row">
+          <button id="playAll" disabled>从头播放</button>
+          <button id="share" disabled title="把这个列表存成文件：自己留作备份，或发给朋友用「导入列表…」打开">导出 / 分享</button>
+          <button id="rename" disabled>重命名</button>
+          <button id="remove" disabled>删除列表</button>
+        </div>
+      </div>
+      <div class="row paste">
+        <input id="link" placeholder="粘贴小红书笔记链接（单篇；两次之间 ≥ 60 s）">
+        <button id="addLink" disabled>加入</button>
+      </div>
+      <ol id="items"></ol>
+    </section>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

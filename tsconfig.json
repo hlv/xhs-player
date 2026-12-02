@@ -1,0 +1,12 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": false,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [".wxt/wxt.d.ts", "src/extension/**/*", "src/shared/**/*", "tests/unit-ts/**/*", "tests/bench/**/*", "tests/integration/**/*", "wxt.config.ts", "vitest.config.mts", "playwright.config.ts"]
+}

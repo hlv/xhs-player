@@ -1,0 +1,10 @@
+# 真实笔记样本（个人收藏数据），只在本机用于回放测试，不进仓库
+tests/fixtures/real/
+# 构建与依赖
+node_modules/
+.output/
+.wxt/
+test-results/
+playwright-report/
+tests/.tmp/
+dist/

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XHS Player 安装说明</title>
+<style>
+:root {
+  --bg: #f3f0eb; --panel: #fffdf9; --ink: #3b3530; --sub: #7a716a; --line: #e5ded4;
+  --accent: #2e5e6e; --accent-ink: #fff; --soft: #e6eef0; --warn-bg: #f6e3df; --warn: #9c3b33; --ok-bg: #e7eee5; --ok: #3f6b45;
+  --code: #efe9e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a1816; --panel: #252220; --ink: #ece6de; --sub: #a59c93; --line: #3a3531;
+    --accent: #7fb3c4; --accent-ink: #10181b; --soft: #22323a; --warn-bg: #4a2a26; --warn: #f0b3aa; --ok-bg: #26352a; --ok: #a9d3ae; --code: #312d29; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+header svg { width: 56px; height: 56px; flex: none; }
+h1 { font-size: 24px; margin: 0; line-height: 1.3; }
+.ver { color: var(--sub); font-size: 14px; }
+.lead { color: var(--sub); margin: 8px 0 20px; }
+h2 { font-size: 19px; margin: 32px 0 12px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.pick .lbl { color: var(--sub); font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { font: inherit; font-size: 15px; border: 0; background: transparent; color: var(--ink); padding: 6px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.tabs { display: flex; gap: 8px; margin: 24px 0 0; }
+.tabs button { flex: 1; font: inherit; font-size: 17px; font-weight: 600; padding: 12px; border-radius: 12px 12px 0 0; border: 1px solid var(--line); border-bottom: 0; background: transparent; color: var(--sub); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); }
+.tabs small { display: block; font-weight: 400; font-size: 13px; }
+.pane { background: var(--panel); border: 1px solid var(--line); border-radius: 0 0 12px 12px; padding: 8px 18px 18px; }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding: 16px 0 16px 48px; border-bottom: 1px dashed var(--line); }
+ol.steps > li:last-child { border-bottom: 0; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; }
+.st { font-weight: 700; font-size: 17px; }
+ol.steps p { margin: 6px 0; }
+.see { background: var(--ok-bg); color: var(--ok); border-radius: 8px; padding: 6px 10px; margin: 8px 0 0; font-size: 15px; }
+.see::before { content: "✓ 成功的样子："; font-weight: 600; }
+.warn { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.warn strong { display: block; }
+.tip { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+code, kbd, .path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--code); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; }
+.btnname { font-weight: 600; background: var(--code); padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+.copy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.copy code { font-size: 17px; padding: 6px 10px; }
+.copy button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.mock { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 14px; background: var(--bg); }
+.sw { width: 30px; height: 16px; border-radius: 8px; background: var(--accent); position: relative; }
+.sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p, details ul { margin: 8px 0 2px; }
+body[data-os="mac"] .win, body[data-os="win"] .mac { display: none; }
+body[data-br="chrome"] .edge, body[data-br="edge"] .chrome { display: none; }
+[hidden] { display: none !important; }
+footer { color: var(--sub); font-size: 13px; margin-top: 40px; }
+@media (max-width: 520px) { body { font-size: 15px; } ol.steps > li { padding-left: 42px; } h1 { font-size: 21px; } }
+</style>
+</head>
+<body data-os="win" data-br="chrome">
+<main>
+  <header>
+    {{LOGO}}
+    <div>
+      <h1>XHS Player 安装与更新</h1>
+      <div class="ver">本说明随安装包 v{{VERSION}} 提供</div>
+    </div>
+  </header>
+  <p class="lead">把小红书上收藏的音乐视频做成播放列表连续播放的浏览器插件。只能在<b>电脑</b>上的 <b>Chrome</b> 或 <b>Edge</b> 浏览器里使用，手机不行。第一次安装大约 5 分钟，按步骤做就行，不需要懂电脑。</p>
+
+  <div class="pick">
+    <span class="lbl">你的电脑：</span>
+    <span class="seg" id="os"><button data-v="win">Windows</button><button data-v="mac">苹果 Mac</button></span>
+    <span class="lbl">浏览器：</span>
+    <span class="seg" id="br"><button data-v="chrome">Chrome</button><button data-v="edge">Edge</button></span>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabInstall" aria-selected="true">第一次安装<small>以前没装过</small></button>
+    <button role="tab" id="tabUpdate" aria-selected="false">更新到新版<small>已经装过，换新版本</small></button>
+  </div>
+
+  <!-- ============ 第一次安装 ============ -->
+  <section class="pane" id="paneInstall">
+    <ol class="steps">
+      <li>
+        <div class="st">解压，把文件夹放到一个固定的地方</div>
+        <p class="win">在下载好的 <span class="path">xhs-player-{{VERSION}}.zip</span> 上<b>点右键</b> → 选 <span class="btnname">全部解压缩…</span> → 点 <span class="btnname">提取</span>。</p>
+        <p class="mac">双击下载好的 <span class="path">xhs-player-{{VERSION}}.zip</span>，「下载」文件夹里会多出一个文件夹。</p>
+        <p>解压后会得到一个名叫 <span class="path">XHS Player</span> 的文件夹（外面可能还套了一层，打开一层就能看到）。把 <span class="path">XHS Player</span> 文件夹<b>拖到「<span class="win">文档</span><span class="mac">文稿</span>」</b>里。</p>
+        <div class="warn"><strong>以后不要删除、移动或改名这个文件夹。</strong>插件就是从这个文件夹里运行的；删掉或挪走后，插件会失效，播放列表也会找不到。</div>
+      </li>
+      <li>
+        <div class="st">打开<span class="chrome"> Chrome </span><span class="edge"> Edge </span>的插件管理页</div>
+        <p>点「复制」，然后在浏览器最上面的<b>地址栏</b>里粘贴（<kbd class="win">Ctrl</kbd><kbd class="mac">⌘</kbd> + <kbd>V</kbd>），按<b>回车</b>。</p>
+        <div class="copy"><code class="addr chrome">chrome://extensions</code><code class="addr edge">edge://extensions</code><button class="cp">复制</button><span class="cpok" hidden>已复制 ✓</span></div>
+        <p class="tip">这个地址点不开，必须粘贴到地址栏里打开，这是浏览器的安全限制。</p>
+      </li>
+      <li>
+        <div class="st">打开「<span class="chrome">开发者模式</span><span class="edge">开发人员模式</span>」开关</div>
+        <p class="chrome">开关在页面<b>右上角</b>。点一下，让它变成打开的状态：</p>
+        <p class="edge">开关在页面<b>左边一栏的下方</b>。点一下，让它变成打开的状态：</p>
+        <p><span class="mock"><span class="chrome">开发者模式</span><span class="edge">开发人员模式</span> <span class="sw"></span></span></p>
+        <div class="see">页面上方多出一排按钮，第一个是「<span class="chrome">加载已解压的扩展程序</span><span class="edge">加载解压缩的扩展</span>」。</div>
+      </li>
+      <li>
+        <div class="st">点「<span class="chrome">加载已解压的扩展程序</span><span class="edge">加载解压缩的扩展</span>」，选中 XHS Player 文件夹</div>
+        <p>在弹出的窗口里找到第 1 步放进<b>「<span class="win">文档</span><span class="mac">文稿</span>」</b>的 <span class="path">XHS Player</span> 文件夹，<b>单击选中它</b>（不用打开），再点 <span class="btnname win">选择文件夹</span><span class="btnname mac">选择</span>。</p>
+        <div class="see">页面上出现一张「XHS Player」卡片，版本号是 {{VERSION}}。</div>
+        <p class="tip">如果提示「清单文件缺失或不可读取」，说明选错了文件夹：要选的是里面直接能看到 <span class="path">manifest.json</span> 文件的那一层。</p>
+      </li>
+      <li>
+        <div class="st">把图标固定到工具栏（可选，但推荐）</div>
+        <p>点浏览器右上角的<b>拼图形状</b>图标 🧩，在列表里找到 XHS Player，点它旁边的<b>图钉</b> 📌。</p>
+        <div class="see">地址栏右边出现 XHS Player 的图标。</div>
+      </li>
+      <li>
+        <div class="st">开始使用</div>
+        <p>点 XHS Player 图标，会打开播放器页面。</p>
+        <ul>
+          <li>左边：输入列表名，点 <span class="btnname">新建</span>。</li>
+          <li>加歌，两种方式都可以：
+            <ul>
+              <li>在小红书网页版打开一篇视频笔记，点页面<b>右下角</b>浮出来的 <span class="btnname">加入</span> 按钮；</li>
+              <li>复制笔记链接，粘贴到播放器右上方的输入框，点 <span class="btnname">加入</span>。</li>
+            </ul>
+          </li>
+          <li>点 <span class="btnname">从头播放</span>，或者直接点某一首。</li>
+        </ul>
+        <p class="tip">建议先在这个浏览器里<b>登录小红书网页版</b>，加歌和更新播放地址都需要能打开笔记页面。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ 更新 ============ -->
+  <section class="pane" id="paneUpdate" hidden>
+    <div class="warn"><strong>⚠️ 千万不要点插件卡片上的「移除」！</strong>移除会把所有播放列表一起删掉，而且找不回来。更新只需要<b>替换文件</b>，再点<b>刷新</b>。</div>
+    <ol class="steps">
+      <li>
+        <div class="st">找到你当初安装时用的那个文件夹</div>
+        <p>打开插件管理页（把 <code class="chrome">chrome://extensions</code><code class="edge">edge://extensions</code> 粘贴到地址栏，按回车），在 XHS Player 卡片上点 <span class="btnname">详细信息</span>，往下找到<b>「来源」</b>一栏，里面写着「已解压的扩展程序」和一个<b>文件夹路径</b>，那就是这个文件夹的位置，点路径可以直接打开它。</p>
+        <div class="copy"><code class="addr chrome">chrome://extensions</code><code class="addr edge">edge://extensions</code><button class="cp">复制</button><span class="cpok" hidden>已复制 ✓</span></div>
+      </li>
+      <li>
+        <div class="st">解压新的安装包</div>
+        <p class="win">在新的 <span class="path">xhs-player-{{VERSION}}.zip</span> 上点右键 → <span class="btnname">全部解压缩…</span> → <span class="btnname">提取</span>。</p>
+        <p class="mac">双击新的 <span class="path">xhs-player-{{VERSION}}.zip</span>。</p>
+        <p>打开解压出来的 <span class="path">XHS Player</span> 文件夹（外面可能还套了一层）。</p>
+      </li>
+      <li>
+        <div class="st">把新文件全部复制到旧文件夹里，选「替换」</div>
+        <p>在<b>新</b>文件夹里按 <kbd class="win">Ctrl</kbd><kbd class="mac">⌘</kbd> + <kbd>A</kbd> 全选，再按 <kbd class="win">Ctrl</kbd><kbd class="mac">⌘</kbd> + <kbd>C</kbd> 复制。</p>
+        <p>打开第 1 步找到的<b>旧</b>文件夹，按 <kbd class="win">Ctrl</kbd><kbd class="mac">⌘</kbd> + <kbd>V</kbd> 粘贴。</p>
+        <p class="win">弹出提示时选 <span class="btnname">替换目标中的文件</span>。</p>
+        <p class="mac">弹出提示时，先勾选 <span class="btnname">应用到全部</span>，再点 <span class="btnname">替换</span>。</p>
+        <p class="tip">一定要复制到<b>旧</b>文件夹里，不要去加载新文件夹。换成新位置加载，浏览器会把它当成另一个插件，原来的列表就看不到了。</p>
+      </li>
+      <li>
+        <div class="st">在插件管理页点「刷新」</div>
+        <p>回到插件管理页，点 XHS Player 卡片上的<b>圆形箭头</b> ↻。</p>
+        <div class="see">卡片上的版本号变成 {{VERSION}}；打开播放器，原来的列表都还在。</div>
+      </li>
+      <li>
+        <div class="st">已经打开的小红书页面刷新一次</div>
+        <p>不刷新的话，笔记页上的「加入」按钮暂时还是旧版的。</p>
+      </li>
+    </ol>
+    <p class="tip">更新完以后，下载的 zip 和解压出来的新文件夹都可以删掉；<b>旧文件夹</b>要留着。</p>
+  </section>
+
+  <h2>常见问题</h2>
+  <details><summary>每次打开浏览器都提示「停用开发者模式扩展」？</summary>
+    <p>如果出现，这是浏览器对「不是从应用商店安装的插件」的固定提醒，点 <b>关闭</b> 或 <b>×</b> 就行，<b>不要</b>点「停用」。如果不小心停用了，到插件管理页把 XHS Player 的开关重新打开即可，列表不会丢。</p>
+  </details>
+  <details><summary>更新后版本号没变？</summary>
+    <p>多半是把文件复制到了别的文件夹。回到插件管理页，按「详细信息 → 来源」里的路径确认旧文件夹的位置，再复制一次，然后点 ↻ 刷新。</p>
+  </details>
+  <details><summary>更新后列表不见了？</summary>
+    <p>先别慌，也<b>别点「移除」</b>。看看插件管理页里是不是有<b>两张</b> XHS Player 卡片：那是因为新文件夹被单独加载了一次。只移除「来源」路径是<b>新</b>文件夹的那一张，留下旧的那张，列表就回来了。</p>
+  </details>
+  <details><summary>点了一首歌，要等一会儿才响？</summary>
+    <p>小红书的播放地址大约 3 天半会过期，过期后插件要重新去取。为了不给平台添麻烦，插件每分钟最多请求一次，所以最多可能要等 1 分钟，播放区会显示倒计时。播放过程中插件会提前去取后面几首，连续听的时候基本不用等。</p>
+  </details>
+  <details><summary>提示「已熔断」？</summary>
+    <p>小红书弹出了登录页或验证页，插件会自动停 4 小时，避免账号被风控。先在浏览器里正常打开小红书、完成登录或验证；4 小时后点页面顶部的「确认恢复」。这期间，地址还没过期的歌仍然可以播放。</p>
+  </details>
+  <details><summary>会不会上传我的数据？</summary>
+    <p>不会。列表和播放记录都只存在你自己电脑的浏览器里。插件只读取小红书的页面，不会点赞、评论或发任何东西。</p>
+  </details>
+  <details><summary>怎么把列表分享给朋友？怎么备份一个列表？</summary>
+    <p>先在左边选中这个列表，再点右上方的 <b>导出 / 分享</b>，浏览器会下载一个以 <span class="path">.xhsplayer.json</span> 结尾的文件。</p>
+    <p><b>分享：</b>把这个文件通过微信等发给朋友，对方也要先装好这个插件。文件里带着播放地址，大约 3 天内导入的话，对方可以直接播放，不用等。</p>
+    <p><b>备份：</b>把文件存好；换电脑或者重装后，用下面的方法导入，列表就回来了。</p>
+  </details>
+  <details><summary>收到一个列表文件，怎么用？</summary>
+    <p>在播放器左栏下方点 <b>导入列表…</b>，选择这个文件，左边会多出这个列表，点它就能播放。同一个文件导入两次，也不会出现重复的列表。</p>
+  </details>
+  <details><summary>听到喜欢的歌，怎么回到小红书原帖？</summary>
+    <p>点正在播放的歌名旁边的 <b>原帖 ↗</b>，或者列表里那一行右边的 <b>↗</b>，会在新标签页打开这篇小红书笔记，可以点赞、收藏、看评论、关注作者。</p>
+  </details>
+  <details><summary>键盘上的播放 / 暂停 / 切歌键能用吗？</summary>
+    <p>能。播放器页面开着时，键盘和耳机上的媒体键都能控制它，系统的「正在播放」里也会显示歌名和封面。</p>
+  </details>
+
+  <footer>XHS Player v{{VERSION}} · 仅供个人整理收藏使用，与小红书无关；内容版权归原作者所有。</footer>
+</main>
+<script>
+(function () {
+  var b = document.body;
+  var ua = navigator.userAgent;
+  b.dataset.os = /Mac|iPhone|iPad/.test(ua) ? 'mac' : 'win';
+  b.dataset.br = /Edg\//.test(ua) ? 'edge' : 'chrome';
+  function seg(id, key) {
+    var el = document.getElementById(id);
+    function sync() { el.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === b.dataset[key])); }); }
+    el.addEventListener('click', function (e) { var v = e.target.closest('button'); if (v) { b.dataset[key] = v.dataset.v; sync(); } });
+    sync();
+  }
+  seg('os', 'os'); seg('br', 'br');
+  var tabs = { tabInstall: 'paneInstall', tabUpdate: 'paneUpdate' };
+  function show(t) { Object.keys(tabs).forEach(function (k) { document.getElementById(k).setAttribute('aria-selected', String(k === t)); document.getElementById(tabs[k]).hidden = k !== t; }); }
+  Object.keys(tabs).forEach(function (k) { document.getElementById(k).onclick = function () { show(k); }; });
+  if (location.hash === '#update') show('tabUpdate');
+  document.querySelectorAll('.cp').forEach(function (btn) {
+    btn.onclick = function () {
+      var text = (b.dataset.br === 'edge' ? 'edge' : 'chrome') + '://extensions';
+      var ok = btn.parentNode.querySelector('.cpok');
+      function done() { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 2000); }
+      function legacy() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { /* 手动复制 */ } t.remove(); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
+    };
+  });
+})();
+</script>
+</body>
+</html>

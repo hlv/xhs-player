@@ -1,0 +1,36 @@
+{
+  "name": "xhs-player",
+  "version": "0.7.0",
+  "private": true,
+  "description": "把小红书收藏的音乐视频做成播放列表连续播放的 Chromium 扩展（WXT，MV3）",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "postinstall": "wxt prepare",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run test:e2e",
+    "test:e2e": "wxt build && playwright test",
+    "update": "bash scripts/update.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.15.0",
+    "fake-indexeddb": "6.2.8",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12",
+    "wxt": "0.20.27"
+  },
+  "dependencies": {
+    "dexie": "4.4.7",
+    "zod": "4.6.7"
+  }
+}

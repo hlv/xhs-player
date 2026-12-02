@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "priority": 100,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["xiaohongshu.com"],
+      "requestMethods": ["post", "put", "delete", "patch"],
+      "excludedInitiatorDomains": ["xiaohongshu.com"]
+    }
+  }
+]
