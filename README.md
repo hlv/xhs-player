@@ -53,6 +53,7 @@ npm ci
 npm run build          # 产物在 .output/chrome-mv3/，按上面第 2–3 步加载
 npm run update         # 本机自用：检查 + 构建 + 覆盖到 ~/xhsplayer-ext/
 bash scripts/pack.sh   # 分发用：dist/xhs-player-<版本>.zip + dist/XHS-Player-安装说明.html
+bash scripts/release.sh [--dry-run]   # 发 GitHub Release（先改版本号、写 README 版本历史、提交并推送）
 ```
 
 ## 使用
